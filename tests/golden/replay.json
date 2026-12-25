@@ -1,0 +1,202 @@
+{
+ "2026-12-02": {
+  "games": 3,
+  "shots": [
+   {
+    "p": 8482089,
+    "n": "Jake Neighbours",
+    "side": "u",
+    "line": 1.5,
+    "price": -105,
+    "ps": 0.534
+   }
+  ],
+  "likely": []
+ },
+ "2026-12-04": {
+  "games": 4,
+  "shots": [
+   {
+    "p": 8484859,
+    "n": "Stian Solberg",
+    "side": "u",
+    "line": 1.5,
+    "price": 140,
+    "ps": 0.445
+   },
+   {
+    "p": 8482089,
+    "n": "Jake Neighbours",
+    "side": "u",
+    "line": 1.5,
+    "price": 121,
+    "ps": 0.477
+   }
+  ],
+  "likely": []
+ },
+ "2026-12-06": {
+  "games": 6,
+  "shots": [
+   {
+    "p": 8484859,
+    "n": "Stian Solberg",
+    "side": "u",
+    "line": 1.5,
+    "price": 125,
+    "ps": 0.471
+   },
+   {
+    "p": 8482089,
+    "n": "Jake Neighbours",
+    "side": "u",
+    "line": 1.5,
+    "price": 120,
+    "ps": 0.48
+   }
+  ],
+  "likely": [
+   {
+    "p": 8484801,
+    "n": "Macklin Celebrini",
+    "price": 155,
+    "ps": 0.414
+   }
+  ]
+ },
+ "2026-12-08": {
+  "games": 10,
+  "shots": [
+   {
+    "p": 8482089,
+    "n": "Jake Neighbours",
+    "side": "u",
+    "line": 1.5,
+    "price": 110,
+    "ps": 0.506
+   },
+   {
+    "p": 8484152,
+    "n": "Luca Cagnoni",
+    "side": "u",
+    "line": 1.5,
+    "price": 115,
+    "ps": 0.494
+   },
+   {
+    "p": 8485395,
+    "n": "James Hagens",
+    "side": "u",
+    "line": 1.5,
+    "price": 115,
+    "ps": 0.491
+   },
+   {
+    "p": 8482092,
+    "n": "Ridly Greig",
+    "side": "u",
+    "line": 1.5,
+    "price": 120,
+    "ps": 0.48
+   }
+  ],
+  "likely": [
+   {
+    "p": 8481596,
+    "n": "Shane Pinto",
+    "price": 240,
+    "ps": 0.314
+   }
+  ]
+ },
+ "2026-12-10": {
+  "games": 11,
+  "shots": [
+   {
+    "p": 8477346,
+    "n": "MacKenzie Weegar",
+    "side": "u",
+    "line": 1.5,
+    "price": 120,
+    "ps": 0.477
+   },
+   {
+    "p": 8479999,
+    "n": "Casey Mittelstadt",
+    "side": "u",
+    "line": 1.5,
+    "price": -135,
+    "ps": 0.596
+   }
+  ],
+  "likely": []
+ },
+ "2026-12-12": {
+  "games": 13,
+  "shots": [
+   {
+    "p": 8478178,
+    "n": "Darren Raddysh",
+    "side": "o",
+    "line": 2.5,
+    "price": 120,
+    "ps": 0.479
+   },
+   {
+    "p": 8484938,
+    "n": "Arttu Hyry",
+    "side": "u",
+    "line": 1.5,
+    "price": 100,
+    "ps": 0.52
+   }
+  ],
+  "likely": []
+ },
+ "2026-12-14": {
+  "games": 5,
+  "shots": [],
+  "likely": []
+ },
+ "2026-12-16": {
+  "games": 4,
+  "shots": [],
+  "likely": []
+ },
+ "2026-12-18": {
+  "games": 8,
+  "shots": [
+   {
+    "p": 8476399,
+    "n": "Blake Coleman",
+    "side": "u",
+    "line": 2.5,
+    "price": -135,
+    "ps": 0.598
+   },
+   {
+    "p": 8480220,
+    "n": "Noah Cates",
+    "side": "u",
+    "line": 1.5,
+    "price": -150,
+    "ps": 0.62
+   }
+  ],
+  "likely": []
+ },
+ "2026-12-20": {
+  "games": 9,
+  "shots": [
+   {
+    "p": 8482116,
+    "n": "Tim Stützle",
+    "side": "u",
+    "line": 2.5,
+    "price": -115,
+    "ps": 0.558
+   }
+  ],
+  "likely": []
+ }
+}

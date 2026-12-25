@@ -779,6 +779,27 @@ def parse_lines(events):
     return out
 
 
+HIST_DIR = "history"
+
+
+def hist_append(rows):
+    """Appends price checks to history/odds-YYYY-MM.jsonl, one JSON object a line. Lines are only ever added, never
+    changed or removed, so every check that was ever made can be replayed exactly as it was: odds.json keeps only each
+    game's latest prices (and drops games after 120 days), which is what the page needs but not what research needs.
+    Each row: k (date|away|home), kind ("props" or "lines"), at (UTC), et (Eastern wall time), hrs (hours before puck
+    drop), and the prices as odds.json stores them."""
+    if not rows:
+        return
+    os.makedirs(HIST_DIR, exist_ok=True)
+    by = {}
+    for r in rows:
+        by.setdefault(r["at"][:7], []).append(r)
+    for month, rs in by.items():
+        with open(os.path.join(HIST_DIR, f"odds-{month}.jsonl"), "a", encoding="utf-8") as f:
+            for r in rs:
+                f.write(json.dumps(r, separators=(",", ":"), ensure_ascii=False, sort_keys=True) + "\n")
+
+
 def remember_odds(sched, old):
     """Prices for upcoming games from The Odds API, kept in odds.json.
 
@@ -806,7 +827,9 @@ def remember_odds(sched, old):
         looks = sorted((float(x) for x in os.environ.get("ODDS_LOOKS", "9,1.5").split(",") if x.strip()), reverse=True)
     except ValueError:
         looks = [9.0, 1.5]
-    want, final = [], False
+    want, final, hist = [], False, []
+    utc = datetime.now(timezone.utc)
+    at_utc = utc.strftime("%Y-%m-%dT%H:%M:%SZ")
     for u in sched:
         hrs = (datetime.fromisoformat(u["ts"]) - now).total_seconds() / 3600
         if hrs <= 0:
@@ -838,6 +861,7 @@ def remember_odds(sched, old):
                     cur = store.get(k) or {}
                     cur.update({"ln": {x: rec[x] for x in ("wp", "ml", "tot", "n") if x in rec}, "eid": rec.get("id"), "lat": stamp})
                     store[k] = cur
+                    hist.append({"k": k, "kind": "lines", "at": at_utc, "et": stamp, "hrs": round((start - utc).total_seconds() / 3600, 2), "ln": cur["ln"]})
             events = None
             for k, u, due in want:
                 rec = store.get(k) or {}
@@ -863,6 +887,8 @@ def remember_odds(sched, old):
                         rec["open"] = rec["p"]            # keep the first look so the page can show how prices moved
                     rec.update({"p": prices, "s": shots, "sa": alt, "n": due, "at": stamp, "eid": eid})   # a game first seen late skips the looks it missed
                     rec.pop("tried", None)
+                    hist.append({"k": k, "kind": "props", "at": at_utc, "et": stamp, "look": due,
+                                 "hrs": round((datetime.fromisoformat(u["ts"]) - now).total_seconds() / 3600, 2), "p": prices, "s": shots, "sa": alt})
                 else:
                     rec["tried"] = stamp
                 store[k] = rec
@@ -882,6 +908,7 @@ def remember_odds(sched, old):
                     pass
             ODDS_NOTE[0] = "The Odds API refused the request: " + msg
             print(f"odds unavailable: {msg}", file=sys.stderr)
+        hist_append(hist)                                   # whatever was fetched before any failure is kept
     cutoff = (now - timedelta(days=120)).strftime("%Y-%m-%d")
     store = {k: v for k, v in store.items() if k == "left" or (k.split("|")[1] if k.startswith("lines|") else k[:10]) >= cutoff}
     old = (now - timedelta(days=10)).strftime("%Y-%m-%d")   # backfilled games keep every book: the Tracker replays them

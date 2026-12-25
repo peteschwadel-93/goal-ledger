@@ -10,6 +10,11 @@
 const fs = require("fs");
 const [html = "index.html", dataPath = "data.json", storePath = "picks.json"] = process.argv.slice(2);
 
+/* GL_NOW (an ISO time) holds the clock there, for tests: the model and the locking both read it */
+if (process.env.GL_NOW) {
+  const T = Date.parse(process.env.GL_NOW), RealDate = Date;
+  global.Date = class extends RealDate { constructor(...a) { if (a.length) super(...a); else super(T); } static now() { return T; } };
+}
 const page = fs.readFileSync(html, "utf8");
 const scripts = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 const app = scripts[scripts.length - 1];
@@ -61,6 +66,14 @@ if (games.length) {
   }
   const anyStarted = games.some(m => Date.parse(m.ts) <= now), allStarted = games.every(m => Date.parse(m.ts) <= now);
   /* Shot Picks lock the same way: a pick whose game has started is kept as saved; the other places stay open. */
+  /* What the pick was made from, kept with it so it can be studied later exactly as it stood: the middle book's chance
+     on the side, the best-price book's own chance, how many books quoted, every book's price, and whether the team's
+     lineup had been posted. */
+  const pickInputs = c => {
+    const h = c.r.sh || {}, sd = h[c.side] || {}, m = (c.r.info || {}).m || {};
+    return { med: h.fairO == null ? null : +(c.side === "o" ? h.fairO : 1 - h.fairO).toFixed(4), own: sd.own == null ? null : +sd.own.toFixed(4),
+      nl: h.nl == null ? null : h.nl, all: sd.all || null, lu: m.lu && m.lu[c.r.t] ? 1 : 0 };
+  };
   let shots = (store[day] && store[day].shots) || [];
   if (api.shotCands) {
     const rows = api.slate(day);
@@ -68,7 +81,8 @@ if (games.length) {
     const have = new Set(keptS.map(k => k.p));
     const cands = api.shotCands(day, rows).filter(c => !have.has(c.p) && c.ts && Date.parse(c.ts) > now);
     const openS = api.shotSelect(cands, cap, keptS).map(c => ({ p: c.p, n: c.r.name, t: c.r.t, o: c.r.opp, ts: c.ts, side: c.side, line: c.line,
-      price: c.price, book: c.book, pm: +c.pm.toFixed(4), mk: +c.mk.toFixed(4), ps: +c.ps.toFixed(4), ev: +c.ev.toFixed(4), vs: +c.vs.toFixed(4), xs: +c.xs.toFixed(3), lk: 0 }));
+      price: c.price, book: c.book, pm: +c.pm.toFixed(4), mk: +c.mk.toFixed(4), ps: +c.ps.toFixed(4), ev: +c.ev.toFixed(4), vs: +c.vs.toFixed(4), xs: +c.xs.toFixed(3), lk: 0,
+      ...pickInputs(c) }));
     shots = keptS.concat(openS).sort((x, y) => (y.vs || 0) - (x.vs || 0));
   }
   /* A record of every pick as it was first listed, and the last price on it before its game started. A pick that

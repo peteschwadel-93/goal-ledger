@@ -1,0 +1,531 @@
+{
+ "at": "2026-12-25T07:39:21.779Z",
+ "through": "2026-12-22",
+ "season": 2026,
+ "lists": {
+  "shotPicks": {
+   "season": {
+    "n": 153,
+    "won": 84,
+    "expected": 79.7,
+    "staked": 153,
+    "units": 19.09,
+    "roi": 0.125,
+    "noise": 0.084
+   },
+   "last30": {
+    "n": 42,
+    "won": 24,
+    "expected": 21.5,
+    "staked": 42,
+    "units": 7.92,
+    "roi": 0.189,
+    "noise": 0.16
+   },
+   "overs": {
+    "n": 49,
+    "won": 23,
+    "expected": 25,
+    "staked": 49,
+    "units": -0.04,
+    "roi": -0.001,
+    "noise": 0.152
+   },
+   "unders": {
+    "n": 104,
+    "won": 61,
+    "expected": 54.7,
+    "staked": 104,
+    "units": 19.14,
+    "roi": 0.184,
+    "noise": 0.101
+   },
+   "line15": {
+    "n": 99,
+    "won": 53,
+    "expected": 51.1,
+    "staked": 99,
+    "units": 10.91,
+    "roi": 0.11,
+    "noise": 0.105
+   },
+   "line25up": {
+    "n": 54,
+    "won": 31,
+    "expected": 28.6,
+    "staked": 54,
+    "units": 8.18,
+    "roi": 0.152,
+    "noise": 0.139
+   }
+  },
+  "likelyScorers": {
+   "season": {
+    "n": 24,
+    "won": 10,
+    "expected": 7.5,
+    "staked": 24,
+    "units": 10.35,
+    "roi": 0.431,
+    "noise": 0.328
+   },
+   "last30": {
+    "n": 11,
+    "won": 5,
+    "expected": 3.3,
+    "staked": 11,
+    "units": 7.7,
+    "roi": 0.7,
+    "noise": 0.496
+   }
+  }
+ },
+ "clv": {
+  "shotPicks": {
+   "season": {
+    "n": 309,
+    "marketMoved": 0,
+    "marketMove": null,
+    "marketMoveNoise": null,
+    "moved": 305,
+    "priceMove": 0.031,
+    "priceMoveNoise": 0.003,
+    "better": 140,
+    "worse": 12,
+    "same": 153,
+    "marketAlone": -0.009
+   },
+   "last30": {
+    "n": 75,
+    "marketMoved": 0,
+    "marketMove": null,
+    "marketMoveNoise": null,
+    "moved": 74,
+    "priceMove": 0.028,
+    "priceMoveNoise": 0.005,
+    "better": 35,
+    "worse": 4,
+    "same": 35,
+    "marketAlone": -0.023
+   }
+  },
+  "likelyScorers": {
+   "season": {
+    "n": 66,
+    "marketMoved": 0,
+    "marketMove": null,
+    "marketMoveNoise": null,
+    "moved": 65,
+    "priceMove": 0.064,
+    "priceMoveNoise": 0.01,
+    "better": 39,
+    "worse": 0,
+    "same": 26,
+    "marketAlone": 0.027
+   },
+   "last30": {
+    "n": 36,
+    "marketMoved": 0,
+    "marketMove": null,
+    "marketMoveNoise": null,
+    "moved": 35,
+    "priceMove": 0.072,
+    "priceMoveNoise": 0.015,
+    "better": 21,
+    "worse": 0,
+    "same": 14,
+    "marketAlone": 0.027
+   }
+  }
+ },
+ "ladderRungs": {
+  "n": 388,
+  "hits": 162,
+  "model": 185.7,
+  "market": 155.8,
+  "breakEven": 164.2,
+  "staked": 168,
+  "units": -1.2
+ },
+ "model": {
+  "all": {
+   "n": 9665,
+   "byModelWeight": {
+    "0": -0.68402,
+    "1": -0.68533,
+    "0.2": -0.68348,
+    "0.3": -0.68336,
+    "0.4": -0.68333,
+    "0.5": -0.68341,
+    "0.6": -0.68358,
+    "0.8": -0.68424
+   },
+   "bestWeight": 0.4
+  },
+  "last30": {
+   "n": 3749,
+   "byModelWeight": {
+    "0": -0.6824,
+    "1": -0.68367,
+    "0.2": -0.68196,
+    "0.3": -0.68187,
+    "0.4": -0.68186,
+    "0.5": -0.68194,
+    "0.6": -0.6821,
+    "0.8": -0.6827
+   },
+   "bestWeight": 0.4
+  },
+  "byLine": {
+   "1.5": {
+    "n": 6184,
+    "byModelWeight": {
+     "0": -0.68529,
+     "1": -0.68681,
+     "0.2": -0.68466,
+     "0.3": -0.68452,
+     "0.4": -0.68449,
+     "0.5": -0.68458,
+     "0.6": -0.68478,
+     "0.8": -0.68554
+    },
+    "bestWeight": 0.4
+   },
+   "2.5": {
+    "n": 2929,
+    "byModelWeight": {
+     "0": -0.68093,
+     "1": -0.68238,
+     "0.2": -0.68062,
+     "0.3": -0.68058,
+     "0.4": -0.68061,
+     "0.5": -0.68072,
+     "0.6": -0.6809,
+     "0.8": -0.68148
+    },
+    "bestWeight": 0.3
+   },
+   "3.5": {
+    "n": 520,
+    "byModelWeight": {
+     "0": -0.68611,
+     "1": -0.68591,
+     "0.2": -0.68564,
+     "0.3": -0.68548,
+     "0.4": -0.68538,
+     "0.5": -0.68533,
+     "0.6": -0.68534,
+     "0.8": -0.68552
+    },
+    "bestWeight": 0.5
+   }
+  },
+  "byGap": {
+   "small": {
+    "n": 5929,
+    "byModelWeight": {
+     "0": -0.68602,
+     "1": -0.68619,
+     "0.2": -0.68585,
+     "0.3": -0.6858,
+     "0.4": -0.68578,
+     "0.5": -0.68578,
+     "0.6": -0.68581,
+     "0.8": -0.68595
+    },
+    "bestWeight": 0.5
+   },
+   "medium": {
+    "n": 2632,
+    "byModelWeight": {
+     "0": -0.68104,
+     "1": -0.68261,
+     "0.2": -0.68043,
+     "0.3": -0.68029,
+     "0.4": -0.68027,
+     "0.5": -0.68037,
+     "0.6": -0.68058,
+     "0.8": -0.68136
+    },
+    "bestWeight": 0.4
+   },
+   "large": {
+    "n": 1104,
+    "byModelWeight": {
+     "0": -0.6804,
+     "1": -0.68721,
+     "0.2": -0.67806,
+     "0.3": -0.67756,
+     "0.4": -0.67751,
+     "0.5": -0.67791,
+     "0.6": -0.67879,
+     "0.8": -0.68198
+    },
+    "bestWeight": 0.4
+   }
+  }
+ },
+ "volume": {
+  "2026-09-28": {
+   "n": 658,
+   "expected": 2.053,
+   "actual": 1.967,
+   "gap": -0.042
+  },
+  "2026-10-05": {
+   "n": 804,
+   "expected": 2.084,
+   "actual": 2.041,
+   "gap": -0.02
+  },
+  "2026-10-12": {
+   "n": 873,
+   "expected": 2.043,
+   "actual": 2.013,
+   "gap": -0.015
+  },
+  "2026-10-19": {
+   "n": 523,
+   "expected": 2.061,
+   "actual": 2.092,
+   "gap": 0.015
+  },
+  "2026-10-26": {
+   "n": 494,
+   "expected": 2.037,
+   "actual": 2.081,
+   "gap": 0.022
+  },
+  "2026-11-02": {
+   "n": 865,
+   "expected": 2.046,
+   "actual": 2.097,
+   "gap": 0.025
+  },
+  "2026-11-09": {
+   "n": 815,
+   "expected": 2.054,
+   "actual": 2.098,
+   "gap": 0.021
+  },
+  "2026-11-16": {
+   "n": 780,
+   "expected": 2.042,
+   "actual": 2.044,
+   "gap": 0.001
+  },
+  "2026-11-23": {
+   "n": 834,
+   "expected": 2.058,
+   "actual": 2.013,
+   "gap": -0.022
+  },
+  "2026-11-30": {
+   "n": 889,
+   "expected": 1.934,
+   "actual": 1.924,
+   "gap": -0.005
+  },
+  "2026-12-07": {
+   "n": 878,
+   "expected": 1.964,
+   "actual": 2.024,
+   "gap": 0.031
+  },
+  "2026-12-14": {
+   "n": 939,
+   "expected": 1.988,
+   "actual": 2.108,
+   "gap": 0.06
+  },
+  "2026-12-21": {
+   "n": 313,
+   "expected": 1.926,
+   "actual": 1.93,
+   "gap": 0.002
+  }
+ },
+ "rules": {
+  "current": {
+   "season": {
+    "n": 160,
+    "won": 93,
+    "expected": 83.8,
+    "staked": 160,
+    "units": 27.59,
+    "roi": 0.172,
+    "noise": 0.081
+   },
+   "last30": {
+    "n": 57,
+    "won": 35,
+    "expected": 30,
+    "staked": 57,
+    "units": 13.88,
+    "roi": 0.244,
+    "noise": 0.134
+   }
+  },
+  "modelWeight04": {
+   "season": {
+    "n": 19,
+    "won": 10,
+    "expected": 9.4,
+    "staked": 19,
+    "units": 3.03,
+    "roi": 0.16,
+    "noise": 0.248
+   },
+   "last30": {
+    "n": 3,
+    "won": 1,
+    "expected": 1.5,
+    "staked": 3,
+    "units": -0.85,
+    "roi": -0.283,
+    "noise": 0.605
+   }
+  },
+  "modelWeight06": {
+   "season": {
+    "n": 206,
+    "won": 112,
+    "expected": 111.5,
+    "staked": 206,
+    "units": 17.55,
+    "roi": 0.085,
+    "noise": 0.07
+   },
+   "last30": {
+    "n": 76,
+    "won": 44,
+    "expected": 41.1,
+    "staked": 76,
+    "units": 11.69,
+    "roi": 0.154,
+    "noise": 0.115
+   }
+  },
+  "bar1": {
+   "season": {
+    "n": 207,
+    "won": 114,
+    "expected": 108.5,
+    "staked": 207,
+    "units": 22.53,
+    "roi": 0.109,
+    "noise": 0.071
+   },
+   "last30": {
+    "n": 77,
+    "won": 47,
+    "expected": 40.5,
+    "staked": 77,
+    "units": 17.34,
+    "roi": 0.225,
+    "noise": 0.115
+   }
+  },
+  "bar3": {
+   "season": {
+    "n": 36,
+    "won": 19,
+    "expected": 18.6,
+    "staked": 36,
+    "units": 4.11,
+    "roi": 0.114,
+    "noise": 0.174
+   },
+   "last30": {
+    "n": 7,
+    "won": 4,
+    "expected": 3.7,
+    "staked": 7,
+    "units": 1.47,
+    "roi": 0.21,
+    "noise": 0.389
+   }
+  },
+  "gap08": {
+   "season": {
+    "n": 29,
+    "won": 20,
+    "expected": 13.7,
+    "staked": 29,
+    "units": 15.38,
+    "roi": 0.53,
+    "noise": 0.208
+   },
+   "last30": {
+    "n": 7,
+    "won": 7,
+    "expected": 3.5,
+    "staked": 7,
+    "units": 7.69,
+    "roi": 1.099,
+    "noise": 0.396
+   }
+  },
+  "cap2": {
+   "season": {
+    "n": 116,
+    "won": 69,
+    "expected": 59.6,
+    "staked": 116,
+    "units": 26.87,
+    "roi": 0.232,
+    "noise": 0.097
+   },
+   "last30": {
+    "n": 41,
+    "won": 26,
+    "expected": 21.2,
+    "staked": 41,
+    "units": 12.75,
+    "roi": 0.311,
+    "noise": 0.162
+   }
+  },
+  "lines15only": {
+   "season": {
+    "n": 129,
+    "won": 74,
+    "expected": 66.6,
+    "staked": 129,
+    "units": 23.41,
+    "roi": 0.182,
+    "noise": 0.091
+   },
+   "last30": {
+    "n": 48,
+    "won": 28,
+    "expected": 25.1,
+    "staked": 48,
+    "units": 10.02,
+    "roi": 0.209,
+    "noise": 0.148
+   }
+  },
+  "favouritesOnly": {
+   "season": {
+    "n": 82,
+    "won": 53,
+    "expected": 48.4,
+    "staked": 82,
+    "units": 11.31,
+    "roi": 0.138,
+    "noise": 0.097
+   },
+   "last30": {
+    "n": 31,
+    "won": 17,
+    "expected": 18.1,
+    "staked": 31,
+    "units": -0.85,
+    "roi": -0.027,
+    "noise": 0.16
+   }
+  }
+ },
+ "flags": []
+}
