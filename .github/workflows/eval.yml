@@ -1,0 +1,38 @@
+name: Model check
+
+# Once a day: rebuilds the page from src/, runs eval/run.js on the data the site is serving and on the price history,
+# and commits eval/eval.json and eval/eval.html. The refresh run serves the page at /eval.html.
+on:
+  schedule:
+    - cron: "23 12 * * *"        # 7:23 am Eastern in winter, after the night's games are archived
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh                 # never at the same time as a refresh run, which also commits
+  cancel-in-progress: false
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node build.js
+      - name: Get the live data
+        run: curl -fsSL https://peteschwadel-93.github.io/goal-ledger/data.json -o data.json
+      - name: Run the check
+        run: node eval/run.js data.json picks.json eval history
+      - name: Save it
+        run: |
+          git config user.name "goal-ledger-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add eval/eval.json eval/eval.html
+          if ! git diff --cached --quiet; then
+            git commit -m "model check $(date -u +%F) [skip ci]"
+            for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done
+          fi
