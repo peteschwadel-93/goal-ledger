@@ -2,7 +2,7 @@ name: Refresh Goal Ledger
 
 on:
   schedule:
-    - cron: "7,37 * * * *"      # every half hour; GitHub may start a run some minutes late
+    - cron: "7,37 * * * *"      # every half hour as a backup; cron-job.org starts a run every 15 minutes through workflow_dispatch
   workflow_dispatch:
     inputs:
       backfill:
@@ -39,6 +39,14 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      # the page is built from src/ on every run, so what is served always matches the source
+      - name: Build page
+        run: node build.js
+
+      # a few seconds: if the core maths is broken the run stops here and the site keeps the last good page
+      - name: Unit tests
+        run: node --test tests/unit.test.js
+
       - id: day
         run: echo "d=$(date -u +%F)" >> "$GITHUB_OUTPUT"
 
@@ -53,8 +61,6 @@ jobs:
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           # Hours before puck drop at which each game is priced. Three requests per game per look.
-          # "9,7,5,2" for Oct 14 only: tonight's games already had their day-ahead look, so this adds a 7-hour look
-          # before the 5-hour one. Switch to "10,5,2" once tonight's games have started.
           ODDS_LOOKS: "10,5,2"
           ODDS_BACKFILL: ${{ inputs.backfill && '1' || '' }}
         run: python build_data.py --out data.json
@@ -69,6 +75,7 @@ jobs:
           git config user.name "goal-ledger-bot"
           git config user.email "actions@users.noreply.github.com"
           for f in odds.json flags.json picks.json; do [ -f "$f" ] && git add -f "$f"; done
+          [ -d history ] && git add -f history     # every price check, appended and never rewritten
           if ! git diff --cached --quiet; then
             git commit -m "prices and picks $(date -u +%FT%H:%MZ) [skip ci]"
             # someone may have committed while this run was building: replay on top of theirs, and try again if needed
@@ -78,7 +85,7 @@ jobs:
             done
           fi
 
-      - run: mkdir -p site && cp index.html data.json site/
+      - run: mkdir -p site && cp index.html data.json site/ && { [ -f eval/eval.html ] && cp eval/eval.html eval/eval.json site/ || true; }
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
