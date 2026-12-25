@@ -1,0 +1,34 @@
+name: Test
+
+# Runs on every change to the code: builds the page from src/, runs the unit tests, then the checks that need real
+# data against the data.json the site is serving now (the replayed nights, in-game lines, every night building,
+# the lock catch-up). The refresh run also builds and unit-tests the page, and stops before deploying if those fail;
+# a failure only here (a data test) means picks or prices changed in a way nobody meant: look before betting on them.
+on:
+  push:
+    paths: ["src/**", "tests/**", "build.js", "lock_picks.js", "build_data.py", ".github/workflows/test.yml"]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Build page
+        run: node build.js
+      - name: Unit tests
+        run: node --test tests/unit.test.js && python -m unittest discover -s tests -p 'test_*.py'
+      - name: Get the live data
+        run: curl -fsSL https://peteschwadel-93.github.io/goal-ledger/data.json -o data.json
+      - name: Data tests
+        env:
+          GL_DATA: data.json
+        run: node --test tests/data.test.js
